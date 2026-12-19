@@ -81,6 +81,16 @@ exports.monitoringSecret = '';
 
 
 // ---------------------------------------------------------------------------------------------------------------------------
+//  OPTIONAL CLIENT TENANTS PAGE
+// ---------------------------------------------------------------------------------------------------------------------------
+//  Set tenantsPasscode to a passcode of your choice to unlock page /tenants. In there you can add the tenants of further
+//  clients and switch between them. The tenant defined above always remains the main tenant of this server.
+//  Leave this blank to keep the page locked. You can also use the environment variable TENANTS_PASSCODE.
+// ---------------------------------------------------------------------------------------------------------------------------
+exports.tenantsPasscode = '';
+
+
+// ---------------------------------------------------------------------------------------------------------------------------
 //  OPTIONAL SETTINGS FOR SECURE SERVICE ACCOUNT (SSA)
 // ---------------------------------------------------------------------------------------------------------------------------
 // The following settings only are required if a SSA (Secure Service Account) should be used by defined apps. When enabled, users do not have to login to 
@@ -88,7 +98,8 @@ exports.monitoringSecret = '';
 // application. Once the SSA Account ID and keys are defined IN ADDITION to Admin Client ID/Secret, ssa mode can be enabled for each application
 // by adding the following setting to the application's settings: useSSA = true;
 // Find instructions for the SSA account creationg here in the following Postman collection: 
-// https://www.postman.com/svendickmans/workspace/fusion-manage/collection/30479226-c2729ba1-f26f-4e9a-b7e8-cf2550f791d6?action=share&creator=30479226&active-environment=30479226-065c591c-9cb1-491f-9de3-48de9aa646bb
+// Google Maps API key, only required by the Asset Management application (/assets)
+exports.googleMapsKey = '';
 // ---------------------------------------------------------------------------------------------------------------------------
 exports.ssaAccountId  = '';       // Reference : 'R201IMWZR4B7VJT3' (copy ssa_id from Postman Collection Setup Step #2)
 exports.ssaKeyId      = '';       // Reference : '1e2era89-8c5b-123a-85e3-ca537e4b5e7e' (copy keyId/kid from Postman Collection Setup Step #3)

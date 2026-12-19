@@ -14,9 +14,9 @@ const bomCache      = require('../lib/bom-cache');
 const bomCacheAgent = require('../lib/bom-cache-agent');
 
 const ROOT             = path.join(__dirname, '..');
-const STORAGE_ROOT     = path.join(ROOT, 'storage');
+const STORAGE_ROOT     = path.join(require('../lib/tenants').DATA_ROOT, 'storage');
 const SECRET_KEY_TEST  = /secret|password|token|key|credential|auth/i;
-const GITHUB_REPO      = 'dickmans/plm-extensions';
+const GITHUB_REPO      = process.env.UPDATE_REPO || '';   // GitHub repository (owner/name) used for the deployment status
 const GITHUB_BRANCH    = 'main';
 const DEPLOY_INFO_PATH = path.join(ROOT, '.deploy-info.json');
 
@@ -1077,10 +1077,11 @@ router.get('/deploy/status', async function(req, res) {
     let remote      = null;
     let remoteError = null;
 
-    try {
+    if(GITHUB_REPO === '') remoteError = 'No update repository configured (set environment variable UPDATE_REPO).';
+    else try {
 
         let response = await axios.get('https://api.github.com/repos/' + GITHUB_REPO + '/commits/' + GITHUB_BRANCH, {
-            headers : { 'Accept' : 'application/vnd.github+json', 'User-Agent' : 'plm-extensions-monitoring' },
+            headers : { 'Accept' : 'application/vnd.github+json', 'User-Agent' : 'graitec-plm-extensions-monitoring' },
             timeout : 5000
         });
 

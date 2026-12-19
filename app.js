@@ -45,6 +45,8 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
     const bomCache    = require('./routes/bom-cache');
     const services    = require('./routes/services');
     const monitoring  = require('./routes/monitoring');
+    const tenantPages = require('./routes/tenants');
+    const tenants     = require('./lib/tenants');
     const environment = require(pathEnvironment);
     const app         = express();
 
@@ -53,6 +55,7 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
     app.locals.clientId          = process.env.CLIENT_ID           || environment.clientId;
     app.locals.redirectUri       = process.env.REDIRECT_URI        || environment.redirectUri;
     app.locals.tenant            = process.env.TENANT              || environment.tenant;
+    app.locals.tenantId          = tenants.MAIN;
     app.locals.environment       = pathEnvironment;
     app.locals.settings          = process.env.SETTINGS            || environment.settings;
     app.locals.defaultTheme      = process.env.DEFAULT_THEME       || environment.defaultTheme      || 'dark';
@@ -69,6 +72,7 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
     app.locals.vaultName         = process.env.VAULT_NAME          || environment.vaultName         || '';
     app.locals.vaultViewer       = process.env.VAULT_VIEWER        || environment.vaultViewer       || false;
     app.locals.monitoringSecret  = process.env.MONITORING_SECRET   || environment.monitoringSecret  || '';
+    app.locals.googleMapsKey     = process.env.GOOGLE_MAPS_KEY     || environment.googleMapsKey     || '';
     app.locals.tenantLink        = 'https://' + app.locals.tenant + '.autodeskplm360.net';
     app.locals.protocol          = process.env.PROTOCOL || app.locals.redirectUri.split('://')[0];
     app.locals.port              = process.env.PORT;
@@ -92,13 +96,7 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
         }
     } 
 
-    let settings = require('./settings.js');
-    let custom   = require('./settings/' + environment.settings);
-
-    mergeSettings(settings, custom);
-    removeDisabledServicesFromMenu(settings.menu, settings.server);
-
-    settings.chrome.workspaces = settings.common.workspaceIds;
+    let settings = loadSettings(environment.settings);
     
     const sessionStore = new session.MemoryStore();
 
@@ -110,6 +108,10 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
     app.locals.chrome       = settings.chrome;
     app.locals.colors       = settings.colors;
     app.locals.sessionStore = sessionStore;
+
+
+    // FURTHER TENANTS, see page /tenants
+    tenants.init(app, loadSettings, process.env.TENANTS_PASSCODE || environment.tenantsPasscode || '');
 
 
     // VIEW ENGINE SETUP
@@ -159,15 +161,21 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
     app.use(express.static(path.join(__dirname, 'public')));
 
 
+    // SELECT TENANT OF USER SESSION
+    app.use(tenants.middleware);
+    app.use('/', tenantPages);
+    app.use(tenants.rejectOtherTenant);
+
+
     // ROUTING
     app.use('/', landing);
     app.use('/plm', plm);
     app.use('/vault', vault);
     app.use('/aps', aps);
-    app.use('/bom-cache', bomCache);
+    app.use('/bom-cache', tenants.mainTenantOnly, bomCache);
     app.use('/services', services);
     app.use('/storage', storage);
-    app.use('/monitoring/api', monitoring);
+    app.use('/monitoring/api', tenants.mainTenantOnly, monitoring);
 
 
     // CATCH 404 AND FORWARD TO ERROR HANDLER
@@ -199,6 +207,24 @@ if ((process.argv.length > 2) && (!fs.existsSync(pathEnvironment))) {
 
 }
 
+// Returns a separate copy of the settings with each call, as every tenant has its own settings
+function loadSettings(fileCustom) {
+
+    let files = ['./settings.js', require('./lib/tenants').getSettingsPath(fileCustom)];
+
+    for(let file of files) delete require.cache[require.resolve(file)];
+
+    let settings = require(files[0]);
+    let custom   = require(files[1]);
+
+    mergeSettings(settings, custom);
+    removeDisabledServicesFromMenu(settings.menu, settings.server);
+
+    settings.chrome.workspaces = settings.common.workspaceIds;
+
+    return settings;
+
+}
 function mergeSettings(master, custom) {
 
     mergeSettingsProperty(master, custom, 'common');

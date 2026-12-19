@@ -193,8 +193,8 @@ span.block {
     position : absolute;
     top      : 0px;
     bottom   : 0px;
-    width    : 1700px;
-    left     : calc(50% - 850px);
+    right    : 0px;
+    left     : 0px;
 }
 
 

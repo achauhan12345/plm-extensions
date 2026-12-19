@@ -553,7 +553,7 @@ pre.code {
 }
 #console-header,
 #console-scroll {
-    font-family : ArtifaktElement;
+    font-family : 'Inter', sans-serif;
 }
 #console-content > div {
     font-size   : 10px;

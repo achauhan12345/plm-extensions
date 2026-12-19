@@ -1,16 +1,26 @@
 const express        = require('express');
 const path           = require('path');
-const fs             = require('fs');
+const fs             = require('../lib/tenant-fs');
 const serveIndex     = require('serve-index');
 const router         = express.Router();
 const excludeFolders = ['__failed', '__success', '__skipped'];
 const { validatePLMSession } = require('./landing');
+const { getStorageFolder }   = require('../lib/tenants');
 
 const STORAGE_ROOT = path.resolve(__dirname, '..', 'storage');
 
 
 // Cached and exported files require a valid PLM login
-router.use(validatePLMSession, express.static(STORAGE_ROOT), serveIndex(STORAGE_ROOT, { icons: true }));
+router.use(validatePLMSession, function(req, res, next) {
+
+    // Every tenant has its own storage folder
+    let root = path.resolve(__dirname, '..', getStorageFolder());
+
+    express.static(root)(req, res, function(error) {
+        if(error) next(error); else serveIndex(root, { icons: true })(req, res, next);
+    });
+
+});
 
 
 /* ------------------------------------------------------------------------------
