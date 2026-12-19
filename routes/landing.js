@@ -4,6 +4,7 @@ const crypto  = require('node:crypto');
 const jwt     = require('jsonwebtoken');
 const fs      = require('node:fs');
 const path    = require('node:path');
+const tenants = require('../lib/tenants');
 const router  = express.Router();
 
 
@@ -17,63 +18,74 @@ router.get('/', function(req, res, next) {
        res.redirect(req.app.locals.server.landingPage);
     } else {
         res.render('framework/landing', {
-            title : 'PLM TS User Experiences',
+            title : 'Graitec PLM Extensions',
+            showTenants : showTenantsLink(req),
             theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
         });
     }   
 });
+// Clients using their own tenant link should not be pointed to the administration of tenants
+function showTenantsLink(req) {
+
+    if(tenants.getPasscode() === '') return false;
+
+    return (tenants.getId(req) === tenants.MAIN) || (req.session.tenantsAdmin === true);
+
+}
 router.get('/docs/chrome-extension', function(req, res, next) {
     if(isServiceDisabled('chrome-extension', req, res)) return;
     res.render('docs/chrome-extension', {
-        title : 'PLM UX Chrome Extension',
+        title : 'Graitec PLM Chrome Extension',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/docs/monitoring', function(req, res, next) {
     if(isServiceDisabled('monitoring', req, res)) return;
     res.render('docs/monitoring', {
-        title : 'PLM UX Server Monitoring',
+        title : 'Graitec PLM Server Monitoring',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/docs/bom-cache', function(req, res, next) {
     if(isServiceDisabled('docs', req, res)) return;
     res.render('docs/bom-cache', {
-        title : 'PLM UX BOM Cache',
+        title : 'Graitec PLM BOM Cache',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/docs', function(req, res, next) {
     if(isServiceDisabled('docs', req, res)) return;
     res.render('framework/docs', {
-        title : 'PLM UX Developer Guide',
+        title : 'Graitec PLM Developer Guide',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/landing', function(req, res, next) {
     if(isServiceDisabled('landing', req, res)) return;
     res.render('framework/landing', {
-        title : 'PLM TS User Experiences',
+        title : 'Graitec PLM Extensions',
+        showTenants : showTenantsLink(req),
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/troubleshooting', function(req, res, next) {
     if(isServiceDisabled('troubleshooting', req, res)) return;
     res.render('framework/troubleshooting.pug', {
-        title : 'PLM UX Troubleshooting Guide',
+        title : 'Graitec PLM Troubleshooting Guide',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/start', function(req, res, next) {
     if(isServiceDisabled('start', req, res)) return;
     res.render('framework/start.pug', {
-        title : 'PLM UX Extensions',
+        title : 'Graitec PLM Extensions',
         theme : (typeof req.query.theme === 'undefined') ? req.app.locals.defaultTheme : req.query.theme
     });
 });
 router.get('/monitoring' , async function(req, res, next) {
+    if(tenants.getId(req) !== tenants.MAIN) return next();
     if(!(await checkPLMSystemAdmin(req, res))) return;
-    launch('framework/monitoring', 'monitoring', 'UX Server Monitoring', req, res, next);
+    launch('framework/monitoring', 'monitoring', 'Graitec PLM Server Monitoring', req, res, next);
 });
 router.get('/error-loading', function(req, res, next) {
     res.render('framework/error-loading.pug');

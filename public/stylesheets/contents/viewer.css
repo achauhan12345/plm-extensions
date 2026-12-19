@@ -79,7 +79,7 @@ body.dark-theme  #guiviewer3d-toolbar #toolbar-measureTool-done.adsk-button:hove
     box-shadow : none !important;
 }
 .adsk-control-tooltip {  
-    font-family : 'Artifakt Element';
+    font-family : 'Inter', sans-serif;
     padding : 8px 16px !important;
 }
 .adsk-toolbar .adsk-control-group { margin : 0px !important; }
@@ -116,7 +116,7 @@ body.dark-theme  #guiviewer3d-toolbar  .customSelectionToolbar.hide-selected  .b
 }
 .customSelectionToolbar.hide-selected .button-toggle-hide-selected .icon-remove::before { color : white !important; }
 .hidden-instances {
-    font-family     : 'ArtifaktElement';
+    font-family     : 'Inter', sans-serif;
     border-radius   : 3px;
     color           : white;
     cursor          : pointer;

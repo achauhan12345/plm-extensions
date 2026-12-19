@@ -1,4 +1,4 @@
-# plm-extensions
+# Graitec PLM Extensions
 > **IMPORTANT SETUP CHANGES**
 >
 > Since the release of January 2026, connection settings are no longer managed in the settings file, but in file environment.js. Additionally, custom settings can be applied much easier now as custom settings are managed in dedicated files, separated from the standard settings file. These changes make it easier to deploy this solution when using multiple environments while staying up-to-date. See the new section with Setup Instructions in this readme for details.<br>
@@ -31,10 +31,10 @@ Pefrorm the steps listed below to run this server on your local system for testi
 </ol>
 
 ### Environment Variables ###
-The UX server requires few information to be provided in the environment file(s): tenant name, Client ID and so on. When hosting this server in the cloudd, you may prefer to use environment variables instead. See the end of file <a href="https://github.com/dickmans/plm-extensions/tree/main/environment.js" target="_blank">environment.js</a> for the list of supported environment variables.
+The UX server requires few information to be provided in the environment file(s): tenant name, Client ID and so on. When hosting this server in the cloudd, you may prefer to use environment variables instead. See the end of file <a href="environment.js" target="_blank">environment.js</a> for the list of supported environment variables.
 
 ### Workspace IDs List ###
-This package has been aligned with the default tenant configuration of Fusion Manage as much as possible. Anyway, you should review the list of Workspace IDs being used by the server. This list of IDs is defined at beginning of <a href="https://github.com/dickmans/plm-extensions/tree/main/settings/custom.js" target="_blank">/settings/custom.js</a> as shown below. Update the numbers if needed and skip the workspaces that do not exist in your tenant.
+This package has been aligned with the default tenant configuration of Fusion Manage as much as possible. Anyway, you should review the list of Workspace IDs being used by the server. This list of IDs is defined at beginning of <a href="settings/custom.js" target="_blank">/settings/custom.js</a> as shown below. Update the numbers if needed and skip the workspaces that do not exist in your tenant.
 
 <img src="public/images/docs/workspace-ids.png" width="300">
 
@@ -44,16 +44,16 @@ Once the server is available, you can launch the applications from the landing p
 <img src="public/images/docs/start-menu.png" width="640px">
 
 ### Changing Configuration Settings
-The file <a href="https://github.com/dickmans/plm-extensions/tree/main/settings.js" target="_blank">settings.js</a> contains configuration settings for the UX server and all its applications. While these settings can be changed - and even must be changed for some applications - it is recommended to not modify this settings.js file directly. Instead, it is recommended to provide the custom configuration settings in file <a href="https://github.com/dickmans/plm-extensions/tree/main/settings/custom.js" target="_blank">/settings/custom.js</a>. This file is supposed to only contain the settings being changed, not the full list of all settings. It provides a template for the most commonly changed settings, but you can also copy further settings from settings.js to this file to overwrite the default settings. See the instructions in file custom.js for details.
+The file <a href="settings.js" target="_blank">settings.js</a> contains configuration settings for the UX server and all its applications. While these settings can be changed - and even must be changed for some applications - it is recommended to not modify this settings.js file directly. Instead, it is recommended to provide the custom configuration settings in file <a href="settings/custom.js" target="_blank">/settings/custom.js</a>. This file is supposed to only contain the settings being changed, not the full list of all settings. It provides a template for the most commonly changed settings, but you can also copy further settings from settings.js to this file to overwrite the default settings. See the instructions in file custom.js for details.
 
 ### Multiple Environments
 If the UX server should be used with multiple Fusion Manage tenants, you can use multiple environment files in folder /environments and multiple custom setting files in folder /settings. 
 
-For each tenant, create a copy of file <a href="https://github.com/dickmans/plm-extensions/tree/main/environments/template.js" target="_blank">/environments/template.js</a> in the same folder and give it a unique name (ie. use the tenant's name). In each of these environment files, you can now define a specific tenant and Client ID to be used. Now, you can launch the server with a specific environment file by passing the given filename when starting the server. For example, if file /environments/adsktenant.js should be used, launch the server with this command:
+For each tenant, create a copy of file <a href="environments/template.js" target="_blank">/environments/template.js</a> in the same folder and give it a unique name (ie. use the tenant's name). In each of these environment files, you can now define a specific tenant and Client ID to be used. Now, you can launch the server with a specific environment file by passing the given filename when starting the server. For example, if file /environments/adsktenant.js should be used, launch the server with this command:
 <pre>npm start adsktenant</pre>
 In this case, the contents of the standard environment.js file will be ignored.
 
-If an environment also requires a specific custom setting file, create a copy of file <a href="https://github.com/dickmans/plm-extensions/tree/main/settings/custom.js" target="_blank">/settings/custom.js</a> in the settings folder. The environment file defines the custom settings file to use in exports.settings (with custom.js being the default value). If you want to use another file than custom.js, you must therefore update the given reference in exports.settings of your environment file. 
+If an environment also requires a specific custom setting file, create a copy of file <a href="settings/custom.js" target="_blank">/settings/custom.js</a> in the settings folder. The environment file defines the custom settings file to use in exports.settings (with custom.js being the default value). If you want to use another file than custom.js, you must therefore update the given reference in exports.settings of your environment file. 
 
 
 ### Upgrading From Previous Releases ###
@@ -61,8 +61,8 @@ If you used the UX extensions in the past with a single settings.js file - witho
 <ol>
 <li>Create a backup copy of your settings.js file</li>
 <li>Copy the connection settings at beginning of settings.js to environment.js. Note that the syntax of the lines has changed, copy the values only! </li>
-<li>Compare your backup copy of settings.js with file <a href="https://github.com/dickmans/plm-extensions/tree/main/settings-previous-releases.js" target="_blank">settings-previous-releases.js</a> to identify the configuration changes of the past releaase.</li>
-<li>Copy these custom setting values to file <a href="https://github.com/dickmans/plm-extensions/tree/main/settings/custom.js" target="_blank">/settings/custom.js</a>. Do not copy all settings, only copy the ones being modified. When doing so, keep in mind that the structure of the settings might have changed. For examples, the former exports.config got renamed to exports.applications - and there can be changes on lower levels as well, depending on the version of your previous environment.</li>
+<li>Compare your backup copy of settings.js with file <a href="settings-previous-releases.js" target="_blank">settings-previous-releases.js</a> to identify the configuration changes of the past releaase.</li>
+<li>Copy these custom setting values to file <a href="settings/custom.js" target="_blank">/settings/custom.js</a>. Do not copy all settings, only copy the ones being modified. When doing so, keep in mind that the structure of the settings might have changed. For examples, the former exports.config got renamed to exports.applications - and there can be changes on lower levels as well, depending on the version of your previous environment.</li>
 </ol>
 
 
@@ -71,15 +71,15 @@ The applications in this package are meant to be adjusted, extended and reused. 
 
 | Document | Contents |
 | -- | -- |
-| <a href="https://github.com/dickmans/plm-extensions/tree/main/claude/ARCHITECTURE.md">claude/ARCHITECTURE.md</a> | How the server is put together: startup and settings merge, the route layers, the /plm wrapper and its response format, authentication, the client-side globals, response caching and the directory map |
-| <a href="https://github.com/dickmans/plm-extensions/tree/main/claude/CONFIGURATION.md">claude/CONFIGURATION.md</a> | The configuration model behind the setup instructions above: which file to edit, how the merge works, the settings conventions and a checklist for onboarding a new tenant |
-| <a href="https://github.com/dickmans/plm-extensions/tree/main/claude/PANELS.md">claude/PANELS.md</a> | The reusable UI building blocks (the insertXxx panel functions): the catalogue, how to mount them, how their options are resolved and how to extend them |
-| <a href="https://github.com/dickmans/plm-extensions/tree/main/claude/ADDING-APPLICATIONS.md">claude/ADDING-APPLICATIONS.md</a> | Step by step reference for scaffolding a new application on this server |
-| <a href="https://github.com/dickmans/plm-extensions/tree/main/CONTRIBUTING.md">CONTRIBUTING.md</a> | Coding conventions for JavaScript, Pug and CSS, how to verify a change and what not to commit |
+| <a href="claude/ARCHITECTURE.md">claude/ARCHITECTURE.md</a> | How the server is put together: startup and settings merge, the route layers, the /plm wrapper and its response format, authentication, the client-side globals, response caching and the directory map |
+| <a href="claude/CONFIGURATION.md">claude/CONFIGURATION.md</a> | The configuration model behind the setup instructions above: which file to edit, how the merge works, the settings conventions and a checklist for onboarding a new tenant |
+| <a href="claude/PANELS.md">claude/PANELS.md</a> | The reusable UI building blocks (the insertXxx panel functions): the catalogue, how to mount them, how their options are resolved and how to extend them |
+| <a href="claude/ADDING-APPLICATIONS.md">claude/ADDING-APPLICATIONS.md</a> | Step by step reference for scaffolding a new application on this server |
+| <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> | Coding conventions for JavaScript, Pug and CSS, how to verify a change and what not to commit |
 
 
 ## Optional Chrome Extension
-Accessibility of the UX extensions can be further improved by installing the Chrome Extension contained in folder <a href="https://github.com/dickmans/plm-extensions/tree/main/chrome" target="_blank">/chrome</a>. This Chrome Extension can be use with Google Chrome and Microsoft Edge only and must be installed on each client. 
+Accessibility of the UX extensions can be further improved by installing the Chrome Extension contained in folder <a href="chrome" target="_blank">/chrome</a>. This Chrome Extension can be use with Google Chrome and Microsoft Edge only and must be installed on each client. 
 
 Once installed, additional controls will be added to the standard Fusion Manage user interface dynamically, based on the server settings. Administrators will find the custom admin utilities in the main menu while end users will find new buttons in the item header for direct access to matching UX applications. See the PLM UX server's landing page for details about the setup and configuration of these capabilities.
 
@@ -139,3 +139,22 @@ The **Server Monitoring** page (`/monitoring`) gives administrators a single-scr
 <br/>
 
 Access to this monitoring dashboard requires three things at once: a valid PLM login, membership in the tenant's <code>Administration [SYSTEM]</code> group and the monitoring secret defined in the environments file. All three are enforced on every API call the page makes, not just when the page loads.
+
+## Deploy to Azure
+
+See [docs/deploy-azure.md](docs/deploy-azure.md) for step-by-step instructions.
+
+## Multiple client tenants
+
+One server can be used by several clients, each with their own Fusion Manage tenant.
+
+1. Set `tenantsPasscode` in your environment file and restart the server.
+2. Copy `settings/custom.js` for the client and adjust the workspace IDs. Restart the server if you change this file later.
+3. Open `/tenants`, enter the passcode and add the tenant.
+4. Ask the client to allow the Client ID in the General Settings of their tenant.
+5. Send the client their link, i.e. `https://your-server/tenant/client-name`. A page can be added, i.e. `/tenant/client-name/portal`.
+
+The tenant is selected per user session. Settings, cached data and stored files (`/storage-tenants`) are separate for each tenant. Server monitoring and the BOM cache are available for the main tenant only. Client secrets and Vault settings of a client can be added to `environments/tenants.json` using the same names as in the environment file.
+
+## Credits
+Based on [plm-extensions](https://github.com/dickmans/plm-extensions) by Sven Dickmans and contributors. Autodesk and Fusion Manage are trademarks of Autodesk, Inc.

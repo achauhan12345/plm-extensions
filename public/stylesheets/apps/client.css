@@ -36,7 +36,7 @@
     height : 56px;
 }
 #header-logo {
-    background-size : 56px;
+    background-size : contain;
     height          : 24px;
     margin          : 14px 0px;
     left            : 2px;
@@ -618,7 +618,7 @@
     cursor : pointer;
 }
 input.field-value {
-    font-family : ArtifaktElement;
+    font-family : 'Inter', sans-serif;
 }
 textarea.field-value {
     font-size: 14px;

@@ -7,7 +7,7 @@ html {
     position : fixed;
 }
 body {
-    font-family : 'ArtifaktElement';
+    font-family : 'Inter', sans-serif;
     font-style  : normal;
     font-weight : 400;
     font-size   : 14px;
@@ -46,7 +46,7 @@ a {
 input, select, textarea { 
     background  : var(--color-surface-level-1);
     color       : var(--color-font);
-    font-family : 'ArtifaktElement'; 
+    font-family : 'Inter', sans-serif; 
 }
 input, textarea { 
     border          : none;

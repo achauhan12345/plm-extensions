@@ -2938,7 +2938,7 @@ exports.menu = [
             url      : '/users'
         },{
             icon     : 'icon-health-monitor',
-            title    : 'UX Server Monitoring',
+            title    : 'Graitec PLM Server Monitoring',
             subtitle : 'Review server health, sessions and storage',
             url      : '/monitoring'            
         }]
@@ -3053,7 +3053,7 @@ exports.chrome = {
     },{
         id    : 'system-monitor',
         url   : '/monitoring',
-        label : 'UX Server Monitoring',
+        label : 'Graitec PLM Server Monitoring',
         icon  : 'zmdi-view-dashboard',
         order : 110
     }],  

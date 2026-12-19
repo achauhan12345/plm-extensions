@@ -53,6 +53,7 @@ $(document).ready(function() {
     $('#studio'         ).click(function() { openSelectedLink('studio'               ); });
     $('#troubleshooting').click(function() { openSelectedLink('troubleshooting'      ); });
     $('#docs'           ).click(function() { openSelectedLink('docs'                 ); });
+    $('#tenants'        ).click(function() { openSelectedLink('tenants'              ); });
     $('#start'          ).click(function() { openSelectedLink('start'                ); });
 
     $('#toggle').click(function() {

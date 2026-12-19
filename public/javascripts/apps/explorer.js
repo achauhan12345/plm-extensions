@@ -196,17 +196,9 @@ function toggleBOMLayout() {
 
     if($('body').hasClass('layout-1')) {
 
-        $('#bom-thead').children('tr').each(function() {
-            $(this).children('th').each(function() {
-                if($(this).index() > 1) $(this).addClass('hidden');
-            });
-        });
-
-        $('#bom-tbody').children('tr').each(function() {
-            $(this).children('td').each(function() {
-                if($(this).index() > 1) $(this).addClass('hidden');
-            });
-        });
+        // Keep all columns up to the item descriptor, no matter how many columns precede it
+        $('#bom-thead').children('tr').children('.tree-first-col').nextAll().addClass('hidden');
+        $('#bom-tbody').children('tr').children('.tree-first-col').nextAll().addClass('hidden');
 
     } else {
 

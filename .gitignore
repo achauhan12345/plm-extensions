@@ -13,10 +13,10 @@
 /storage/uploads/*
 /views/custom/*
 /views/.DS_Store
-package-lock.json
 !/environments/template.js
 !/settings/custom.js
 !.gitkeep
 .DS_Store*
 run.sh
 /bom-cache/*
+/storage-tenants/*

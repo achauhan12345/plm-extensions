@@ -1,7 +1,7 @@
 {
-    "name": "PLM",
-    "short_name": "PLM",
-    "description" : "Mobile PLM Client",
+    "name": "Graitec PLM",
+    "short_name": "Graitec PLM",
+    "description" : "Graitec Mobile PLM Client",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",

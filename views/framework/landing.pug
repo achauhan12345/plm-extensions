@@ -9,15 +9,18 @@ block body
 
     body
         #side.surface-level-2.no-scrollbar
-            #side-title Custom PLM 
+            #side-title Graitec PLM 
                 br
-                |User Experiences
+                |Extensions
             p Unleash the power of Fusion Manage by utilizing its REST API to provide custom built frontends based on Autodesk Platform Services. All solutions manage data in PLM only and take into account the given user's access permission in PLM.
             #side-toolbar.side-toolbar
                 .button#version Review changes by 
                     span#version-name 1. December 2026
                 .button#tenant Open related tenant
                     span#tenant-name
+                if showTenants
+                    .button#tenants Switch
+                        span client tenant
                 .button#chrome Learn about the
                     span#chrome-extension Chrome Extension
                 .button#chrome-download Download the
@@ -51,7 +54,7 @@ block body
                     span#troubleshooting-name Troubleshooting 
                     |Guide
         #disclaimer.pos-abs-bottom 
-            div These solutions are provided by Autodesk Technical Sales without warranty and support. There should be no assumption that updates, patches, bug fixes and / or new features will be delivered to you. There will also be no support available either through Autodesk Support channels or by the Autodesk Pre-sales Technical Team. Please feel free to take the source code and ideas from this tool to develop your own production ready tool and products. Change and reuse the source code as you like.
+            div Works with Autodesk Fusion Manage. Not an official Autodesk product. Autodesk and Fusion Manage are trademarks of Autodesk, Inc.
 
         #toggle.button.icon.icon-chevron-left(title="Hide / unhide side panel")
         #layout.button.icon.icon-tiles(title="Toggle tiles display")

@@ -2,7 +2,7 @@ const express     = require('express');
 const router      = express.Router();
 const axios       = require('axios');
 const querystring = require('querystring');
-const fs          = require('fs');
+const fs          = require('../lib/tenant-fs');
 const ExcelJS     = require('exceljs');
 const FormData    = require('form-data');
 const urlGraphQL  = 'https://developer.api.autodesk.com/mfg/v3/graphql/public';
@@ -437,7 +437,7 @@ function getCacheEntry(req, addIfMissing) {
 
     if(typeof req.query.sharedCache !== 'undefined') {
 
-        cacheId = stringToId(req.query.sharedCache);
+        cacheId = req.app.locals.tenant + ':' + stringToId(req.query.sharedCache);
 
         if(!sharedCaches.hasOwnProperty(cacheId)) sharedCaches[cacheId] = {
             id    : cacheId,
@@ -6981,7 +6981,7 @@ router.get('/workspaces', async function(req, res, next) {
 
         let headers = getCustomHeaders(req);
         let offset  = req.query.offset || 0;
-        let limit   = req.query.offset  || 250;
+        let limit   = req.query.limit  || 250;
         let bulk    = (typeof req.query.bulk   === 'undefined') ? false : (req.query.bulk == 'true');
             
         if(bulk) headers.Accept = 'application/vnd.autodesk.plm.workspaces.bulk+json';
@@ -7831,6 +7831,8 @@ router.post('/excel-export', function(req, res, next) {
     
     let storeFile = (typeof req.body.storeFile === 'undefined') ? true : (req.body.storeFile == 'true');
     let path      = 'storage/excel-export';
+
+    if(storeFile && resolveStoragePath('excel-export', req.body.fileName) === null) return res.status(400).json({ error : true, message : 'Invalid file name' });
     
 
     if(storeFile) {
@@ -7961,7 +7963,7 @@ async function getExcelExportData(req, res, path, storeFile) {
 
         if(storeFile) {
             
-            await workbook.xlsx.writeFile(path + '/' + req.body.fileName);
+            await workbook.xlsx.writeFile(fs.resolve(path + '/' + req.body.fileName));
             sendResponse(req, res, { data : { fileUrl : path + '/' + req.body.fileName } } , false);
 
         } else {

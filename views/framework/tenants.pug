@@ -1,0 +1,79 @@
+doctype html
+html(lang='en')
+    head
+        title= title
+        meta(name='viewport' content='width=device-width, initial-scale=1.0')
+        meta(charset='utf-8')
+        link(rel='icon', href='/favicon.ico')
+        link(rel='stylesheet', href='/stylesheets/framework/fonts.css')
+        link(rel='stylesheet', href='/stylesheets/framework/tenants.css')
+        script(src='/javascripts/libs/jquery-3.6.1.min')
+        script(src='/javascripts/framework/tenants.js')
+
+    body
+
+        header
+            img(src='/images/graitec-mark-white.png', alt='Graitec')
+            h1 Client Tenants
+            if unlocked
+                button#lock(type='button') Lock page
+
+        main
+
+            if !configured
+
+                section.card.narrow
+                    h2 This page is locked
+                    p Define a passcode in <code>tenantsPasscode</code> of your environment file and restart the server.
+
+            else if !unlocked
+
+                form#unlock.card.narrow
+                    h2 Enter passcode
+                    p This page is for administrators of this server.
+                    label(for='passcode') Passcode
+                    input#passcode(type='password', autocomplete='current-password', required, autofocus)
+                    p.error#unlock-error(role='alert')
+                    button.primary(type='submit') Continue
+
+            else
+
+                .toolbar
+                    p Switching changes the tenant for you only. Other users stay in their tenant.
+                    button.primary#add(type='button') Add tenant
+
+                p.error#list-error(role='alert')
+                #list
+
+                dialog#editor
+                    form#editor-form
+                        h2#editor-title Add tenant
+                        label(for='name') Client name
+                        input#name(type='text', maxlength='80', required)
+                        label(for='tenant') Fusion Manage tenant
+                        .affix
+                            input#tenant(type='text', required, spellcheck='false')
+                            span .autodeskplm360.net
+                        label(for='id') Link name
+                        .affix
+                            span#base-url
+                            input#id(type='text', maxlength='40', required, spellcheck='false')
+                        p.hint Your client opens the apps with this link. It cannot be changed later.
+                        label(for='settings') Settings file
+                        select#settings
+                        p.hint Workspace IDs often differ between tenants. Copy <code>settings/custom.js</code> to create a file for this client.
+                        label(for='client-id') Client ID (optional)
+                        input#client-id(type='text', spellcheck='false', autocomplete='off')
+                        p.hint Leave blank to use the Client ID of this server. Either way, the client must allow it in the General Settings of their tenant.
+                        label(for='theme') Theme
+                        select#theme
+                            option(value='') Same as server
+                            option(value='light') Light
+                            option(value='dark') Dark
+                            option(value='black') Black
+                            option(value='fusion') Fusion
+                            option(value='blue') Blue
+                        p.error#editor-error(role='alert')
+                        .actions
+                            button#cancel(type='button') Cancel
+                            button.primary(type='submit') Save

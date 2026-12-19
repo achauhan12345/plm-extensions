@@ -218,6 +218,39 @@ body.blue-theme {
 
 
 
+/*  GRAITEC BRAND PALETTE (navy #1e0f6a, lighter shades on dark backgrounds) */
+/* ----------------------------------------------------------------------------- */
+.light-theme {
+    --color-blue-100            : #e9e7f4;
+    --color-blue-200            : #d0cbe8;
+    --color-blue-300            : #aaa2d5;
+    --color-blue-400            : #7a6fbc;
+    --color-blue-500            : #1e0f6a;
+    --color-blue-600            : #190c5a;
+    --color-blue-700            : #14094a;
+    --color-blue-800            : #10073b;
+    --color-blue-900            : #0b052b;
+    --color-hover-background    : #f0eef8;
+    --color-hover-border        : #7a6fbc;
+    --color-hover-image         : #7a6fbc;
+    --color-selected-background : #d9d5ee;
+    --color-selected-border     : #7a6fbc;
+    --color-selected-image      : #7a6fbc;
+}
+.dark-theme,
+.black-theme {
+    --color-blue-100            : #eceafb;
+    --color-blue-200            : #d6d2f6;
+    --color-blue-300            : #bdb6f1;
+    --color-blue-400            : #a59cec;
+    --color-blue-500            : #8b80e8;
+    --color-blue-600            : #6d60d8;
+    --color-blue-700            : #4f42b8;
+    --color-blue-800            : #3a2e92;
+    --color-blue-900            : #2a2070;
+}
+
+
 /*  SURFACE COLORS */
 /* ----------------------------------------------------------------------------- */
 .surface-level-1 { background : var(--color-surface-level-1); border: 0px solid var(--color-surface-level-1); }

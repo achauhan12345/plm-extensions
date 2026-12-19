@@ -51,7 +51,7 @@ $(document).ready(function() {
     }
 
 
-    //AIzaSyCZZ4kX1V8kdHPFELU20cEPeNPKULZrujw
+    // The Google Maps key is defined by googleMapsKey in the environment file
 
     // $('#header-title').html(title);
 

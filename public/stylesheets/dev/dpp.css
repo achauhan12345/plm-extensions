@@ -12,8 +12,8 @@
 
 
 .light-theme #header-logo {
-    background-image : url(https://www.iamt-gruppe.de/fileadmin/iamt/Bilder/04-Logos-und-Grafiken/IAMT-Test-Systems_Logo_800x390.png);
-    background-size: 90px;
+    background-image : url(../../images/graitec-mark-black.png);
+    background-size: contain;
     cursor: pointer;
     height: 38px;
     margin: 14px 0px 22px 18px;

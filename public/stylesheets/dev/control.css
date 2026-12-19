@@ -1,24 +1,9 @@
-@font-face{
-    font-family : ArtifaktElement;
-    font-style : normal;
-    font-weight : 800;
-    src : url(https://fonts.autodesk.com/ArtifaktElement/EOT/Artifakt%20Element%20Black.eot);
-    src : url(https://fonts.autodesk.com/ArtifaktElement/EOT/Artifakt%20Element%20Black.eot#iefix) format("embedded-opentype"),
-        local("Artifakt Element Black"),
-        local("ArtifaktElement-Black"),
-        url(https://fonts.autodesk.com/ArtifaktElement/WOFF2/Artifakt%20Element%20Black.woff2) format("woff2"),
-        local("Artifakt Element Black"),
-        local("ArtifaktElement-Black"),
-        url(https://fonts.autodesk.com/ArtifaktElement/WOFF/Artifakt%20Element%20Black.woff) format("woff"),
-        local("Artifakt Element Black"),
-        local("ArtifaktElement-Black"),url(https://fonts.autodesk.com/ArtifaktElement/TTF/Artifakt%20Element%20Black.ttf) format("truetype")
-}
-
+@import url(../framework/fonts.css);
 
 body {
     background : white;
     color : #000;
-    font : 14px ArtifaktElement,"Lucida Grande", Helvetica, Arial, sans-serif;
+    font : 14px Inter,"Lucida Grande", Helvetica, Arial, sans-serif;
 }
 
 
